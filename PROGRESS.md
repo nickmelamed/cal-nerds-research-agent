@@ -21,6 +21,10 @@ resolve only once this is on `main`, so they are still on the Colab checklist.
       account, once with the workshop key and once with a free key
 - [ ] Colab Secrets and the `getpass` fallback both work (`get_api_key` in
       `core/client.py`)
+- [ ] After the workshop, a new user with only their own OpenRouter secret,
+      only their own Groq secret, or both can run each notebook, and the
+      README table matches what they see (secret names, signup, cost, and
+      gpt-oss-120b available on a fresh OpenRouter account)
 - [ ] 429 retry message, the OpenRouter credit helper, and the Groq
       remaining-tokens helper against the real OpenAI SDK on both providers
 - [ ] Usage fields from the real OpenAI SDK on both providers: `prompt_tokens`,

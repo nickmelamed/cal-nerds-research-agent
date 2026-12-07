@@ -21,14 +21,23 @@ yours. Run the cells from top to bottom.
 ## Running a notebook
 
 The notebooks need a key for a language model. During the workshop the
-instructor adds a workshop key to your copy. It is revoked afterwards, so it
-will not work if you come back later.
+instructor adds a workshop key to your copy as a Colab secret named
+`OPENROUTER_API_KEY`. You do not need to create it. It is revoked afterwards,
+so it will not work if you come back later.
 
-To use your own key, create a free account at [Groq](https://console.groq.com),
-make an API key, and in Colab open the key icon in the left sidebar. Add a
-secret named `GROQ_API_KEY`, paste the key as its value, and turn on notebook
-access. The setup cell uses Groq when that secret exists. If no key is found
-it asks you to paste one. Never type a key into a cell that you share.
+After the workshop you can run the notebooks with a key of your own. Either
+provider works, and you can add both. To add a key, open the key icon in the
+left sidebar of Colab, add a secret with the name below, paste the key as its
+value, and turn on notebook access.
+
+| Provider | Secret name | Where to get a key | Cost |
+|---|---|---|---|
+| Groq | `GROQ_API_KEY` | [console.groq.com](https://console.groq.com) | Free, with a limit of 8,000 tokens per minute |
+| OpenRouter | `OPENROUTER_API_KEY` | [openrouter.ai](https://openrouter.ai) | Pay per use, about $0.0015 per run |
+
+The setup cell uses Groq when `GROQ_API_KEY` exists and OpenRouter otherwise,
+and it prints which one it picked. If neither secret is found it asks you to
+paste a key. Never type a key into a cell that you share.
 
 If arXiv is slow or failing, set `OFFLINE = True` in the setup section. The
 tools then answer from recorded arXiv and Wikipedia responses for the example
@@ -38,7 +47,8 @@ questions, with no network calls for the tools.
 
 Everything you need is in the notebook you saved. It installs one package,
 `openai`, and does not install this repo or download code from it. You can
-rerun it next month or next year with only a Groq key.
+rerun it next month or next year with only a Groq or OpenRouter key of your
+own.
 
 The tools call the arXiv and Wikipedia web APIs directly with `requests` and
 `xml.etree`, so each request and response is visible in the code. The arXiv
