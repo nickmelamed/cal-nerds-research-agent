@@ -58,7 +58,7 @@ def make_client(provider: str | None = None):
 
     chosen = provider or choose_provider()
     key = _secret(KEY_NAMES[chosen]) or getpass(
-        "Paste your API key (the workshop key, or your own Groq key): "
+        "Paste your API key (your own Groq or OpenRouter key): "
     )
     if provider is None and key.startswith(GROQ_KEY_PREFIX):
         chosen = "groq"
